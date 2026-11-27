@@ -35,10 +35,14 @@ services:
       retries: 3
 
   api:
-    build: ./forgecapita-api
+    build:
+      context: ./forgecapita-api
+      target: dev
     container_name: forgecapita_api
     restart: unless-stopped
     working_dir: /app
+    # The image defaults to the compiled production runtime. Local development uses tsx watch.
+    command: npm run dev
     volumes:
       - ./forgecapita-api:/app
       - /app/node_modules
